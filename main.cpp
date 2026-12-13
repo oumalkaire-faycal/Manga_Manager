@@ -1,11 +1,11 @@
 
 /**
  * Travail à faire :
- * 1- Affichage par ID
- * 2- Affichage par Chap
- * 3- Affichage par Score
- * 4- Créer un menu d'affichage pour les 3 premiers cas
- * 5- Passer d'un programme procédural à un programme OOP
+ *   1- Affichage par ID
+ *   2- Affichage par Chap
+ *   3- Affichage par Score
+ *   4- Créer un menu d'affichage pour les 3 premiers cas
+ *   5- Passer d'un programme procédural à un programme OOP
  */
 
 #include <iostream>
@@ -17,7 +17,6 @@
 
 using namespace std;
 
-// Structure Manga
 struct Manga {
     int id;
     string titre;
@@ -60,6 +59,37 @@ string valeur(const string& obj, const string& cle) {
         return "";
 
     return obj.substr(p, fin - p);
+}
+
+void affichageTableau(const vector <Manga>& liste) {
+
+    cout << left
+         << setw(8) << "ID"
+         << setw(38) << "Titre"
+         << setw(10) << "Chap."
+         << "Score\n";
+
+    cout << string(66, '-') << "\n";
+
+    for (const auto& m : liste) {
+
+        string titreAffiche = (m.titre.size() > 35)
+                              ? m.titre.substr(0, 32) + "..."
+                              : m.titre;
+
+        cout << left
+             << setw(8) << m.id
+             << setw(38) << titreAffiche
+             << setw(10) << (m.chapitres < 0
+                             ? string("?")
+                             : to_string(m.chapitres))
+             << fixed << setprecision(2)
+             << m.score << "\n";
+    }
+
+    cout << "\nTotal charge : "
+         << liste.size()
+         << " mangas.\n";
 }
 
 int main() {
@@ -137,16 +167,77 @@ int main() {
         pos = fin + 1;
     }
 
-    // Tri des mangas par ID
-    for (int i = 0; i < liste.size(); i++) {
-        for (int j = i + 1; j < liste.size(); j++) {
-            if (liste[i].id > liste[j].id) {
-                swap(liste[i], liste[j]);
-            }
-        }
-    }
+    // Menu de triage
 
-    // Affichage du tableau
+    int choix;
+
+    do {
+        cout << "----------MENU----------" << endl;
+        cout << "1- Trier par id" << endl;
+        cout << "2- Trier par chapitres" << endl;
+        cout << "3- Trier par score" << endl;
+        cout << "4- Quitter" << endl;
+
+        cout << "Entrer votre choix(1-4):" << endl;
+        cin >> choix;
+
+        switch (choix) {
+
+            case 1:
+                // Triage par id
+                for (int i = 0; i < liste.size(); i++) {
+                    for (int j = i + 1; j < liste.size(); j++) {
+                        if (liste[i].id > liste[j].id) {
+                            swap(liste[i], liste[j]);
+                        }
+                    }
+                }
+
+                affichageTableau(liste);
+                break;
+
+            case 2:
+                // Triage par chapitre
+                for (int i = 0; i < liste.size(); i++) {
+                    for (int j = i + 1; j < liste.size(); j++) {
+                        if ((liste[i].chapitres != -1 &&
+                             liste[j].chapitres != -1 &&
+                             liste[i].chapitres > liste[j].chapitres) ||
+                            (liste[i].chapitres == -1 &&
+                             liste[j].chapitres != -1)) {
+
+                            swap(liste[i], liste[j]);
+                        }
+                    }
+                }
+
+                affichageTableau(liste);
+                break;
+
+            case 3:
+                // Triage par Score
+                for (int i = 0; i < liste.size(); i++) {
+                    for (int j = i + 1; j < liste.size(); j++) {
+                        if (liste[i].score > liste[j].score) {
+                            swap(liste[i], liste[j]);
+                        }
+                    }
+                }
+
+                affichageTableau(liste);
+                break;
+
+            case 4:
+                cout << "You successfully quitted!" << endl;
+                break;
+
+            default:
+                cout << "Invalid choice!!" << endl;
+        }
+
+    } while (choix != 4);
+
+    /* Affichage du tableau
     cout << left
          << setw(8) << "ID"
          << setw(38) << "Titre"
@@ -173,7 +264,7 @@ int main() {
 
     cout << "\nTotal charge : "
          << liste.size()
-         << " mangas.\n";
+         << " mangas.\n";*/
 
     return 0;
 }
