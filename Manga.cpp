@@ -1,11 +1,8 @@
 
 #include "Manga.h"
 
-Manga::Manga(int i, string t, int c, double s) {
-    id = i;
-    titre = t;
-    chapitres = c;
-    score = s;
+Manga::Manga(int i, string t, optional<int> c, double s)
+    : id(i), titre(t), chapitres(c), score(s) {
 }
 
 int Manga::getId() const {
@@ -16,7 +13,7 @@ string Manga::getTitre() const {
     return titre;
 }
 
-int Manga::getChapitres() const {
+optional<int> Manga::getChapitres() const {
     return chapitres;
 }
 

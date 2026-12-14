@@ -3,21 +3,23 @@
 #define MANGA_H
 
 #include <string>
+#include <optional>
+
 using namespace std;
 
 class Manga {
 private:
     int id;
     string titre;
-    int chapitres;
+    optional<int> chapitres;
     double score;
 
 public:
-    Manga(int i, string t, int c, double s);
+    Manga(int i, string t, optional<int> c, double s);
 
     int getId() const;
     string getTitre() const;
-    int getChapitres() const;
+    optional<int> getChapitres() const;
     double getScore() const;
 };
 
